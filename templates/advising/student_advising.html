@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Malla Académica</title>
+    <style>
+        .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; }
+        .course { border: 1px solid #999; padding: 10px; border-radius: 8px; font-size: 13px; }
+        .APROBADO { background: #d4edda; }
+        .PUEDE_TOMAR { background: #cce5ff; }
+        .NO_PUEDE_TOMAR { background: #f8d7da; }
+        .NO_OFERTADO { background: #fff3cd; }
+        .ALTA { border: 3px solid #000; }
+    </style>
+</head>
+<body>
+    <h1>Malla Académica Recomendada</h1>
+    <h2>{{ student.name }} - {{ student.rut }}</h2>
+    <p><strong>Carrera:</strong> {{ student.career }}</p>
+    <p><strong>Nivel:</strong> {{ student.current_level }}</p>
+    <p><strong>Periodo:</strong> {{ period }}</p>
+
+    <h3>Estados</h3>
+    <ul>
+        <li>Aprobado: asignatura ya aprobada.</li>
+        <li>Puede tomar: cumple prerrequisitos y está ofertada.</li>
+        <li>No puede tomar: faltan prerrequisitos.</li>
+        <li>No ofertado: cumple condiciones, pero no está disponible este semestre.</li>
+        <li>Borde destacado: ramo pendiente de nivel inferior con prioridad alta.</li>
+    </ul>
+
+    <div class="grid">
+        {% for item in courses %}
+            <div class="course {{ item.status }} {{ item.priority }}">
+                <strong>{{ item.course.code }}</strong><br>
+                {{ item.course.name }}<br>
+                Nivel: {{ item.course.level }}<br>
+                Créditos: {{ item.course.credits }}<br>
+                Estado: {{ item.status }}<br>
+                Prioridad: {{ item.priority }}<br>
+                {% if item.missing_prereqs %}
+                    Faltan: {{ item.missing_prereqs|join:", " }}
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
